@@ -27,8 +27,9 @@ test("on: the landing page carries the ring and both badges", async () => {
     const app = make();
     const page = await (await app.request("/", { headers: html })).text();
     assert.match(page, /rssamplifier\.com\/ring\/profullstack/);
-    assert.match(page, /built\.indie\.pit\.world\/for\.svg/);
-    assert.match(page, /pwamart\.com\/for\.svg/);
+    assert.match(page, /built\.indie\.pit\.world\/for\?site=/);
+    assert.match(page, /pwamart\.com\/for\?site=/);
+    assert.match(page, /pfs-footer__dirs/); // the launch-directory icons
     const ring = await (await app.request("/.well-known/openwebring.json")).json();
     assert.ok(JSON.stringify(ring).includes("profullstack"));
   } finally {
